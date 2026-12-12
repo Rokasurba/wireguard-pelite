@@ -36,7 +36,8 @@ build: $(DESTDIR)/libwg-go.a
 version-header: $(DESTDIR)/wireguard-go-version.h
 
 REAL_GOROOT := $(shell go env GOROOT 2>/dev/null)
-export GOROOT := $(BUILDDIR)/goroot
+# Versioned, so a Go update copies and patches a fresh tree.
+export GOROOT := $(BUILDDIR)/goroot-$(shell go env GOVERSION 2>/dev/null)
 $(GOROOT)/.prepared:
 	[ -n "$(REAL_GOROOT)" ]
 	mkdir -p "$(GOROOT)"
