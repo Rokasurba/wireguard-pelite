@@ -11,7 +11,7 @@ CONFIGURATION_TEMP_DIR ?= $(CURDIR)/.tmp
 
 IS_CATALYST ?= $(shell if [[ "$(EFFECTIVE_PLATFORM_NAME)" == *"maccatalyst"* ]]; then echo 1; fi)
 
-export PATH := $(PATH):/usr/local/bin:/opt/homebrew/bin:/opt/homebrew/opt/go@1.26/bin:$(HOME)/go/bin
+export PATH := $(PATH):/usr/local/bin:/opt/homebrew/bin:/opt/homebrew/opt/go@1.27/bin:$(HOME)/go/bin
 
 # Use garble for binary obfuscation if available, otherwise fall back to plain go
 GARBLE := $(shell command -v garble 2>/dev/null)
